@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: go-trivia-pulse
+    env: go
+    plan: free
+    buildCommand: |
+      if [ ! -f go.mod ]; then
+        go mod init trivia-pulse
+      fi
+      go mod tidy
+      go build -o trivia-pulse .
+    startCommand: ./trivia-pulse
